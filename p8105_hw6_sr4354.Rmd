@@ -1,0 +1,20 @@
+---
+title: "p8105_hw6_sr4354"
+author: "sr4354"
+date: "2026-12-01"
+output: github_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+library(tidyverse)
+library(p8105.datasets)
+library(modelr)
+library(broom)
+set.seed(1)
+
+data("weather_df")
+```
+
+## Homework 6
