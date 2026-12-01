@@ -18,3 +18,12 @@ data("weather_df")
 ```
 
 ## Homework 6
+
+### Problem 2
+
+```{r}
+weather_df =
+  weather_df |>
+  drop_na(tmax, tmin, prcp)
+```
+
