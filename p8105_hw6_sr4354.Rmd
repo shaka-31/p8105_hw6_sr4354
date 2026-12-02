@@ -106,6 +106,8 @@ boot_results_final |>
   theme_minimal()
 ```
 
+The bootstrap distribution is approximately bell-shaped and unimodal, with estimates centered around 0.913.This suggests that the model consistently explains a large proportion of the variation in maximum temperature (approximately 91.3%). The relatively small standard deviation (0.0087) and narrow 95% confidence interval (0.894, 0.928) further suggest that the model's explanatory power does not change substantially across bootstrap samples.
+
 ```{r}
 boot_results_final |>
   ggplot(aes(x = beta_ratio)) +
@@ -118,6 +120,8 @@ boot_results_final |>
   ) +
   theme_minimal()
 ```
+
+The bootstrap distribution of the coefficient ratio is substantially more variable than the distribution of R-squared. Its large standard deviation (63,637.99) and wide 95% confidence interval (-5,882.41, 3,915.78) indicate a considerable amount of uncertainty in the estimated ratio. This instability may occur because the precipitation coefficient approaches zero in some bootstrap samples, producing extremely large positive or negative ratios. Consequently, the mean ratio (-574.72) may not be representative of the distribution's center.
 
 ```{r}
 boot_results_final |>
@@ -139,3 +143,5 @@ boot_results_final |>
   )
 ```
 
+### Concluding interpretation
+The bootstrap distributions highlight a contrast between the relative stability of the model's R-squared and the substantial variability of the coefficient ratio. While the model consistently explains a large proportion of the variation in maximum temperature, the ratio is much more sensitive to sampling variation, particularly when the precipitation coefficient approaches zero.
