@@ -113,9 +113,9 @@ boot_results_final |>
   ggplot(aes(x = beta_ratio)) +
   geom_density() +
   labs(
-    title = "Bootstrap Distribution of Beta 1 / Beta 2",
+    title = "Bootstrap Distribution of Beta Ratio",
     subtitle = "Mean = -574.72 | SD = 63,637.99 | 95% CI: (-5,882.41, 3,915.78)",
-    x = "Ratio of Regression Coefficients",
+    x = "Estimated Beta Ratio",
     y = "Bootstrap Density"
   ) +
   theme_minimal()
@@ -143,5 +143,116 @@ boot_results_final |>
   )
 ```
 
-### Concluding interpretation
 The bootstrap distributions highlight a contrast between the relative stability of the model's R-squared and the substantial variability of the coefficient ratio. While the model consistently explains a large proportion of the variation in maximum temperature, the ratio is much more sensitive to sampling variation, particularly when the precipitation coefficient approaches zero.
+
+### Problem 3
+
+```{r}
+birthweight_df =
+  read_csv("data/birthweight.csv")
+```
+
+```{r}
+birthweight_df |>
+  glimpse()
+```
+```{r}
+birthweight_df |>
+  summarize(
+    n_rows = n(),
+    n_columns = ncol(birthweight_df)
+  )
+```
+
+```{r}
+birthweight_df |>
+  summarize(
+    across(everything(), ~sum(is.na(.x)))
+  )
+```
+
+
+```{r}
+birthweight_df |>
+  glimpse()
+```
+
+```{r}
+birthweight_df =
+  birthweight_df |>
+  mutate(
+    babysex = factor(
+      babysex,
+      levels = c(1, 2),
+      labels = c("Male", "Female")
+    ),
+    frace = factor(frace),
+    mrace = factor(mrace),
+    malform = factor(
+      malform,
+      levels = c(0, 1),
+      labels = c("Absent", "Present")
+    )
+  )
+```
+
+```{r}
+birthweight_df |>
+  summarize(
+    across(
+      c(babysex, frace, mrace, malform),
+      ~n_distinct(.x)
+    )
+  )
+```
+
+```{r}
+birthweight_df |>
+  count(babysex, frace, mrace, malform)
+```
+
+```{r}
+birthweight_df |>
+  select(bwt, bhead, blength, gaweeks, delwt, ppbmi, smoken, wtgain) |>
+  cor()
+```
+
+```{r}
+birthweight_df |>
+  ggplot(aes(x = gaweeks, y = bwt)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Birthweight vs. Gestational Age",
+    x = "Gestational Age (weeks)",
+    y = "Birthweight (grams)"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+birthweight_df |>
+  ggplot(aes(x = blength, y = bwt)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Birthweight vs. Birth Length",
+    x = "Birth Length (cm)",
+    y = "Birthweight (grams)"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+birthweight_df |>
+  ggplot(aes(x = bhead, y = bwt)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Birthweight vs. Head Circumference",
+    x = "Head Circumference (cm)",
+    y = "Birthweight (grams)"
+  ) +
+  theme_minimal()
+```
+
