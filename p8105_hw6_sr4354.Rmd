@@ -350,4 +350,5 @@ cv_df |>
   ) +
   theme_minimal()
 ```
+
 The cross-validation results suggest that my proposed model performs best, with the lowest average RMSE (285.8 grams). The model with all interactions performs similarly (289.0 grams), while the model with only birth length and gestational age has a higher average RMSE (332.8 grams). This suggests that including head circumference and baby sex improves predictive performance, while adding interaction terms does not substantially improve the model.
